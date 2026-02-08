@@ -1,11 +1,12 @@
 import pandas as pd
 import numpy as np
 import pickle
+import gzip
 
-with open('crop_classification_model.pkl','rb')as f:
+with gzip.open('crop_classification_model.pkl.gz','rb')as f:
     model = pickle.load(f)
 
-with open('yield_prediction_model.pkl','rb') as f:
+with gzip.open('yield_prediction_model.pkl.gz','rb') as f:
     ypm = pickle.load(f)
 crop_dict = {
     'rice': 1,
