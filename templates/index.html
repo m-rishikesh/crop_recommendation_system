@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crop Recommendation System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #d4fc79 0%, #96e6a1 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .card {
+            border: none;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+            overflow: hidden;
+        }
+        .card-header {
+            background-color: white;
+            border-bottom: none;
+            padding-top: 30px;
+        }
+        .btn-primary {
+            background-color: #28a745;
+            border: none;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            transition: 0.3s;
+        }
+        .btn-primary:hover {
+            background-color: #218838;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(40, 167, 69, 0.3);
+        }
+        .form-label {
+            font-weight: 600;
+            color: #444;
+            font-size: 0.9rem;
+        }
+        .input-group-text {
+            background-color: #f8f9fa;
+            border-right: none;
+        }
+        .form-control {
+            border-left: none;
+        }
+        .form-control:focus {
+            border-color: #ced4da;
+            box-shadow: none;
+            background-color: #fff;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-10 col-lg-8">
+            <div class="card p-4">
+                <div class="card-header text-center">
+                    <h2 class="text-success fw-bold">🌿 Crop Suggester</h2>
+                    <p class="text-muted">Precision agriculture using soil & climate data</p>
+                    <hr>
+                </div>
+
+                <form method="POST">
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <label class="form-label">Nitrogen (N)</label>
+                            <div class="input-group">
+                                <span class="input-group-text">🧪</span>
+                                <input type="number" step="any" name="n" class="form-control" placeholder="90" required>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Phosphorus (P)</label>
+                            <div class="input-group">
+                                <span class="input-group-text">🧪</span>
+                                <input type="number" step="any" name="p" class="form-control" placeholder="42" required>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Potassium (K)</label>
+                            <div class="input-group">
+                                <span class="input-group-text">🧪</span>
+                                <input type="number" step="any" name="k" class="form-control" placeholder="43" required>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">Temperature (°C)</label>
+                            <div class="input-group">
+                                <span class="input-group-text">🌡️</span>
+                                <input type="number" step="any" name="T" class="form-control" placeholder="25" required>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Humidity (%)</label>
+                            <div class="input-group">
+                                <span class="input-group-text">💧</span>
+                                <input type="number" step="any" name="h" class="form-control" placeholder="80" required>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">pH Level</label>
+                            <div class="input-group">
+                                <span class="input-group-text">🧬</span>
+                                <input type="number" step="0.1" name="pH" class="form-control" placeholder="6.5" required>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Rainfall (mm)</label>
+                            <div class="input-group">
+                                <span class="input-group-text">🌧️</span>
+                                <input type="number" step="any" name="mm" class="form-control" placeholder="200" required>
+                            </div>
+                        </div>
+
+                        <div class="col-12">
+                            <label class="form-label">Land Size (Hectare)</label>
+                            <div class="input-group">
+                                <span class="input-group-text">📏</span>
+                                <input type="number" step="any" name="hec" class="form-control" placeholder="1.5" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="text-center mt-4">
+                        <button type="submit" class="btn btn-primary w-100 py-3">Get Recommendation</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    <script>
+      document.addEventListener('DOMContentLoaded', function() {
+        {% for category, message in messages %}
+          Swal.fire({
+            icon: "{{ 'success' if category == 'success' else 'error' if category == 'danger' else 'info' }}",
+            title: "Recommendation Results",
+            // We use 'html' here so the <br> and <b> tags work
+            html: `<div style="text-align: left; line-height: 1.6;">{{ message|safe }}</div>`,
+            confirmButtonColor: "#28a745",
+            confirmButtonText: "Got it!",
+            showClass: {
+              popup: 'animate__animated animate__fadeInUp'
+            }
+          });
+        {% endfor %}
+      });
+    </script>
+  {% endif %}
+{% endwith %}
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
